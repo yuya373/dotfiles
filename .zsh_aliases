@@ -90,11 +90,8 @@ case ${OSTYPE} in
         alias chrome=">/dev/null 2>&1 google-chrome-stable &!"
         # 端末をふさがず、Ctrl-Cや端末を閉じた影響も受けないように、セッションを切り離して起動する
         # (ログは ~/.config/Claude/logs。端末に出したい時は `command claude-desktop`)
-        # WSLgにはWindowsのIMEが届かないので、fcitx5で日本語入力する
-        # (EmacsはDDSKKを使うので、環境変数は全体には設定しない)
         function claude-desktop() {
-            GTK_IM_MODULE="${GTK_IM_MODULE:-fcitx}" XMODIFIERS="${XMODIFIERS:-@im=fcitx}" \
-                setsid -f claude-desktop "$@" </dev/null >/dev/null 2>&1
+            setsid -f claude-desktop "$@" </dev/null >/dev/null 2>&1
         }
         # alias emacs="emacs &"
         alias tm="top -o %MEM"

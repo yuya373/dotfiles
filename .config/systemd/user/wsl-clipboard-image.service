@@ -1,0 +1,13 @@
+[Unit]
+Description=Pass images on the Windows clipboard to X11 apps on WSLg
+
+[Service]
+# WSLgのXサーバーより先に起動すると接続できないので、ソケットができるまで待つ
+ExecStartPre=/usr/bin/sh -c 'until [ -S /tmp/.X11-unix/X0 ]; do sleep 1; done'
+ExecStart=%h/dotfiles/wsl_clipboard_image.sh
+# WSLgが落ちると終了するので、起動し直してつなぎ直す
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=default.target

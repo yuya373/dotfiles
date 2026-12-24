@@ -6,7 +6,8 @@ After=yaskkserv2.service
 # WSLgのXサーバーより先に起動すると接続できないので、ソケットができるまで待つ
 ExecStartPre=/usr/bin/sh -c 'until [ -S /tmp/.X11-unix/X0 ]; do sleep 1; done'
 # WSLgのWaylandではうまく動かないので、X11だけで使う
-ExecStart=/usr/bin/fcitx5 --disable=wayland,waylandim
+# clipboardは、Windowsでコピーした直後にテキストを読みに行って、WSLgを落とすことがあるので使わない
+ExecStart=/usr/bin/fcitx5 --disable=wayland,waylandim,clipboard
 # WSLgが落ちるとfcitx5も終了するので、起動し直してつなぎ直す
 Restart=always
 RestartSec=3

@@ -104,7 +104,8 @@ case ${OSTYPE} in
             fi
 
             # 日本語入力 (fcitx5 + SKK)
-            mkdir -p ~/.config/fcitx5/conf ~/.local/share/fcitx5/skk
+            mkdir -p ~/.config/gtk-3.0 ~/.config/fcitx5/conf ~/.local/share/fcitx5/skk
+            ln -sf ~/dotfiles/.config/gtk-3.0/settings.ini ~/.config/gtk-3.0/settings.ini
             ln -sf ~/dotfiles/.config/fcitx5/config ~/.config/fcitx5/config
             ln -sf ~/dotfiles/.config/fcitx5/profile ~/.config/fcitx5/profile
             ln -sf ~/dotfiles/.config/fcitx5/conf/skk.conf ~/.config/fcitx5/conf/skk.conf
@@ -120,6 +121,7 @@ case ${OSTYPE} in
             # WSL固有
             ln -sf ~/dotfiles/.config/systemd/user/yaskkserv2.service ~/.config/systemd/user/yaskkserv2.service
             ln -sf ~/dotfiles/.config/systemd/user/fcitx5.service ~/.config/systemd/user/fcitx5.service
+            ln -sf ~/dotfiles/.config/systemd/user/wsl-clipboard-image.service ~/.config/systemd/user/wsl-clipboard-image.service
         else
             # 物理環境固有
             ln -sf ~/dotfiles/.config/systemd/user/ergodox.service ~/.config/systemd/user/ergodox.service
@@ -140,7 +142,8 @@ case ${OSTYPE} in
             # WSL固有
             systemctl --user enable yaskkserv2.service
             systemctl --user enable fcitx5.service
-            echo "✅ yaskkserv2.service と fcitx5.service を有効化しました"
+            systemctl --user enable wsl-clipboard-image.service
+            echo "✅ yaskkserv2.service と fcitx5.service と wsl-clipboard-image.service を有効化しました"
         else
             # 物理環境固有
             systemctl --user enable ergodox.service

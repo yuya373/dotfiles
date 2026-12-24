@@ -8,6 +8,7 @@ base-devel
 bat
 chafa
 claude-desktop
+clipnotify
 cmake
 cmigemo-git
 ctags
@@ -76,6 +77,7 @@ vacuum
 vim
 wget
 words
+xclip
 xorg-xeyes
 xsel
 yarn
