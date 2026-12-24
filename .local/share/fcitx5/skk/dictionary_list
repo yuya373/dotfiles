@@ -1,0 +1,2 @@
+type=file,file=$FCITX_CONFIG_DIR/skk/user.dict,mode=readwrite
+type=server,host=localhost,port=1178

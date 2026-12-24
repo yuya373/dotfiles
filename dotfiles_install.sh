@@ -85,6 +85,13 @@ case ${OSTYPE} in
             mkdir -p ~/.config/environment.d
             ln -sf ~/dotfiles/.config/environment.d/60-wslg.conf ~/.config/environment.d/60-wslg.conf
             ln -sf ~/dotfiles/.config/claude-desktop-flags.conf ~/.config/claude-desktop-flags.conf
+
+            # 日本語入力 (fcitx5 + SKK)
+            mkdir -p ~/.config/fcitx5/conf ~/.local/share/fcitx5/skk
+            ln -sf ~/dotfiles/.config/fcitx5/config ~/.config/fcitx5/config
+            ln -sf ~/dotfiles/.config/fcitx5/profile ~/.config/fcitx5/profile
+            ln -sf ~/dotfiles/.config/fcitx5/conf/skk.conf ~/.config/fcitx5/conf/skk.conf
+            ln -sf ~/dotfiles/.local/share/fcitx5/skk/dictionary_list ~/.local/share/fcitx5/skk/dictionary_list
         fi
 
         # systemd
@@ -95,6 +102,7 @@ case ${OSTYPE} in
         if [[ "$IS_WSL" == true ]]; then
             # WSL固有
             ln -sf ~/dotfiles/.config/systemd/user/yaskkserv2.service ~/.config/systemd/user/yaskkserv2.service
+            ln -sf ~/dotfiles/.config/systemd/user/fcitx5.service ~/.config/systemd/user/fcitx5.service
         else
             # 物理環境固有
             ln -sf ~/dotfiles/.config/systemd/user/ergodox.service ~/.config/systemd/user/ergodox.service
@@ -114,7 +122,8 @@ case ${OSTYPE} in
         if [[ "$IS_WSL" == true ]]; then
             # WSL固有
             systemctl --user enable yaskkserv2.service
-            echo "✅ yaskkserv2.serviceを有効化しました"
+            systemctl --user enable fcitx5.service
+            echo "✅ yaskkserv2.service と fcitx5.service を有効化しました"
         else
             # 物理環境固有
             systemctl --user enable ergodox.service

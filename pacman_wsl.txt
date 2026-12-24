@@ -17,6 +17,9 @@ docker-buildx
 docker-compose
 ex-vi-compat
 expect
+fcitx5
+fcitx5-gtk
+fcitx5-skk
 ffmpeg
 fzf
 ghq-bin

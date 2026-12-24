@@ -1,0 +1,9 @@
+[Hotkey]
+# Ctrl+SpaceはWindowsのショートカットとぶつかる。SKKを常にONにして、C-jとlで切り替えるので不要
+TriggerKeys=
+# 左Shiftを単独で押した時に、SKKがOFFにならないようにする
+AltTriggerKeys=
+
+[Behavior]
+# 最初からSKKをONにする (skk.confのInitialInputModeで、英字モードから始まる)
+ActiveByDefault=True
