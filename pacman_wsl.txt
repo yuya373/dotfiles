@@ -15,6 +15,7 @@ direnv
 docker
 docker-buildx
 docker-compose
+dunst
 ex-vi-compat
 expect
 fcitx5

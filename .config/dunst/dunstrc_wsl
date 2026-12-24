@@ -1,0 +1,10 @@
+# WSL用 (物理環境用は dunstrc)
+# WSLgにはLinuxアプリの通知を表示する仕組みがないので、
+# dunstで受け取って、Windowsのトースト通知に流す (dunst自身は何も表示しない)
+[global]
+    markup = full
+
+[forward_to_windows]
+    summary = "*"
+    script = ~/dotfiles/dunst_notify.sh
+    skip_display = yes

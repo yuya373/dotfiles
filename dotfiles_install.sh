@@ -91,6 +91,11 @@ case ${OSTYPE} in
                     echo "⚠️  Failed to set the GTK key theme"
             fi
 
+            # Linuxアプリの通知をWindowsのトースト通知に流す
+            # (dunstは通知が来た時にD-Busが起動するので、enableは不要)
+            mkdir -p ~/.config/dunst
+            ln -sf ~/dotfiles/.config/dunst/dunstrc_wsl ~/.config/dunst/dunstrc
+
             # リンクをWindows側の既定のブラウザで開く
             mkdir -p ~/.local/share/applications
             ln -sf ~/dotfiles/.local/share/applications/windows-browser.desktop ~/.local/share/applications/windows-browser.desktop

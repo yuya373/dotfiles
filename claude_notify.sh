@@ -1,6 +1,9 @@
 #!/bin/bash
+# Claude CodeのNotificationフックの内容を、Windowsのトースト通知で表示する
 set -euo pipefail
 
-read message title < <(jq -r '.message, .title')
+input=$(cat)
+message=$(jq -r '.message // ""' <<<"$input")
+title=$(jq -r '.title // "Claude Code"' <<<"$input")
 
-~/dotfiles/wsl_notify.sh "$title" "$message"
+~/dotfiles/wsl_notify.sh "$message" "$title" Claude
