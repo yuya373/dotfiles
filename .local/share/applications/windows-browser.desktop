@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Windows Browser
+Comment=Open links in the default browser on Windows
+# Claude Desktopは起動時にPATHから/mnt/cを外すので、絶対パスで指定する
+Exec=/mnt/c/Windows/System32/rundll32.exe url.dll,FileProtocolHandler %u
+MimeType=x-scheme-handler/http;x-scheme-handler/https;
+NoDisplay=true

@@ -85,6 +85,18 @@ case ${OSTYPE} in
             mkdir -p ~/.config/environment.d
             ln -sf ~/dotfiles/.config/environment.d/60-wslg.conf ~/.config/environment.d/60-wslg.conf
             ln -sf ~/dotfiles/.config/claude-desktop-flags.conf ~/.config/claude-desktop-flags.conf
+            # Claude DesktopやChromeの入力欄で、C-hなどのEmacsキーバインドを使う
+            if command -v gsettings >/dev/null; then
+                gsettings set org.gnome.desktop.interface gtk-key-theme Emacs ||
+                    echo "⚠️  Failed to set the GTK key theme"
+            fi
+
+            # リンクをWindows側の既定のブラウザで開く
+            mkdir -p ~/.local/share/applications
+            ln -sf ~/dotfiles/.local/share/applications/windows-browser.desktop ~/.local/share/applications/windows-browser.desktop
+            if command -v xdg-mime >/dev/null; then
+                xdg-mime default windows-browser.desktop x-scheme-handler/http x-scheme-handler/https
+            fi
 
             # 日本語入力 (fcitx5 + SKK)
             mkdir -p ~/.config/fcitx5/conf ~/.local/share/fcitx5/skk
