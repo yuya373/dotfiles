@@ -1,13 +1,14 @@
-android-studio
+aws-session-manager-plugin
+claude-desktop
 cmigemo-git
 ghq-bin
 google-chrome
 imgcat
 mockoon-bin
-ngrok
 nkf-git
 tfenv
 ttf-hackgen
 vacuum
 yaskkserv2-bin
 yay
+youtube-dl
