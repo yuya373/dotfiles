@@ -88,6 +88,11 @@ case ${OSTYPE} in
     linux*)
         # https://unix.stackexchange.com/questions/231316/exiting-terminal-running-nohup-my-script-you-have-running-jobs-ok-to
         alias chrome=">/dev/null 2>&1 google-chrome-stable &!"
+        # 端末をふさがず、Ctrl-Cや端末を閉じた影響も受けないように、セッションを切り離して起動する
+        # (ログは ~/.config/Claude/logs。端末に出したい時は `command claude-desktop`)
+        function claude-desktop() {
+            setsid -f claude-desktop "$@" </dev/null >/dev/null 2>&1
+        }
         # alias emacs="emacs &"
         alias tm="top -o %MEM"
         alias tp="top -o %CPU"

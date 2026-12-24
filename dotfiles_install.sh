@@ -80,6 +80,13 @@ case ${OSTYPE} in
         fi
         ln -sf ~/dotfiles/.docker/config.json ~/.docker/config.json
 
+        # WSLg関連
+        if [[ "$IS_WSL" == true ]]; then
+            mkdir -p ~/.config/environment.d
+            ln -sf ~/dotfiles/.config/environment.d/60-wslg.conf ~/.config/environment.d/60-wslg.conf
+            ln -sf ~/dotfiles/.config/claude-desktop-flags.conf ~/.config/claude-desktop-flags.conf
+        fi
+
         # systemd
         mkdir -p ~/.config/systemd/user
         ln -sf ~/dotfiles/.config/systemd/user/ssh-agent.service ~/.config/systemd/user/ssh-agent.service
