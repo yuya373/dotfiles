@@ -140,6 +140,15 @@ function login(email, password) {
 - gitignore されたファイル (.env 等) は worktree に付いてこない点に注意
 - 作業完了 (push 済み) 後は `git worktree remove` で片付ける
 
+## PR のマージ方法 (squash / merge commit)
+
+マージを頼まれたら、先にその PR の上に積んだ PR (base がその PR のブランチの PR) があるか確かめる。
+
+- 上に PR が積んである (stack の下) → **merge commit** (`gh pr merge --merge`)
+  - squash すると、上の PR に元のコミットが残ってコンフリクトする。直して push すると approve も外れる
+- 単発の PR で、途中のコミット (修正・main の取り込み等) が多い → squash でもよい
+- リポジトリやチームに決まりがあればそれに従う。方式を自分で選んだ時は理由を言えるようにする
+
 ## /code-review の使い方
 
 ### タイミング
@@ -182,6 +191,8 @@ docs-only (ADR・設計書) の PR でも省略しない。レビュアーは設
 出ているか必ず確認し、出ていなければ未実行扱いにして対象を明示して再依頼する。
 
 ## 通知ポリシー
+
+**Claude Desktop で動いている時 (環境変数 `CLAUDE_CODE_ENTRYPOINT` が `claude-desktop`) は、`sendNotification` を使わない**。アプリ自身が、返答の完了や許可待ちを Windows のトーストで通知するため。以下のルールは、ターミナルや Emacs から使っている時だけ適用する。
 
 Emacs が起動していないことがあるので、`sendNotification` が失敗 (`Emacs is not connected` 等) しても再試行・起動確認・代替手段は不要。その回の通知は諦めて、最後の返答で「通知は送れなかった」と一言触れるだけでよい。
 
